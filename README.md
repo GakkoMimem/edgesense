@@ -47,13 +47,16 @@ flowchart LR
 node tests/engine.test.cjs
 ```
 
-The browser test is available in `tests/browser_check.py` (Python Playwright and Chromium required). See [release evidence](RELEASE_REPORT.md) for tested and unverified quality gates.
+The browser test is available in `tests/browser_check.py` (Python Playwright and Chromium required). The release passed 250 numerical and invariant assertions plus Chromium interaction checks covering scenario changes, rack selection, replay, reset, optimization, CSV export and the sources dialog. Layouts were checked at 320, 390, 1280 and 1440 pixels, with keyboard selection and reduced-motion checks. Full accessibility certification and physical hardware validation remain outstanding.
 
 ## Evidence and limitations
 
 This independent portfolio prototype uses fictional rack telemetry and explicitly modeled event charges. Hardware current specifications come from public Nordic documentation; sensor timings, board currents and battery assumptions are illustrative. No physical RF links, live devices, trained ML, nRF Cloud connection or measured energy savings are claimed. The project is not affiliated with or endorsed by Nordic Semiconductor.
 
 - [Data sources and model assumptions](DATA_SOURCES.md)
-- [Demo walkthrough and proposed hardware validation](DEMO_GUIDE.md)
-- [Product and design rationale](PRODUCT.md)
+## Next step: hardware validation
+
+Implement the sensing policy on an nRF54L15 development kit using Zephyr and nRF Connect SDK, connect a physical temperature sensor, and validate the BLE reporting path. Compare measured current traces using [Power Profiler Kit II](https://docs.nordicsemi.com/r/bundle/ug_ppk2/page/ug/ppk/ppk_user_guide_intro.html) against the model, including packet delivery, alarm latency and battery overhead. The optimization is a deterministic search over the simulated scenarios, not a trained AI model.
+
+This project was developed with AI assistance.
 
